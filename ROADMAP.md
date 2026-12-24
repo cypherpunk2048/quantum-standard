@@ -5,18 +5,29 @@ concrete near-term and a long horizon. The discipline is the same at every scale
 signature/key-exchange layer; keep the symmetric/hash core; never claim arrival early.**
 
 ## Now (2026) — make the claim true where it can be true
-- **PARSEC → Tier-Q (Algorand track, flagship; NOT ETHGlobal).** Falcon (FN-DSA) per-connection
-  client-side keypairs → Falcon LogicSig accounts (the Nov-2025 pattern) → State-Proof anchoring.
-  Run hybrid ed25519+Falcon through the cutover. *This is where cypherpunk2048 first earns Tier-Q.*
+- **PARSEC → Tier-Q (Algorand track, flagship; NOT ETHGlobal).** Falcon-1024 per-connection
+  client-side keypairs → **native post-quantum accounts** (consensus v42+, scheme `f1`; this replaces
+  the Falcon LogicSig step of the June 2026 plan, which native accounts superseded) → State-Proof
+  anchoring. Run hybrid ed25519+Falcon through the cutover, and keep post-quantum master phrases out
+  of ed25519 use. *This is where cypherpunk2048 first earns Tier-Q.*
 - **EVM (openagents/bankoneth) → Tier-A, honestly.** Keep the pluggable verifier seam
   (`IERC7857DataVerifier` / `OracleType{TEE,ZKP}`); publish the PQ-readiness self-cert; lean
   value-bearing state on hash-based commitments. **Do not** PQ-wash the ECDSA paths.
 - **bankon-vault → Tier-A.** Symmetric core unchanged; schedule the hybrid admin signature.
+- **Bitcoin vault (BANKON BTC WaaS) → post-quantum around a Tier-C signature.** Hybrid ML-KEM-768
+  custody and ML-DSA approval are implemented; merge the hybrid council ceremony, complete the audit,
+  and keep the Bitcoin signature labeled Tier-C until Bitcoin itself changes (track BIP-360, BIP-361).
 
 ## 2026–2029 — the EVM agility window
 - Adopt **account abstraction** signature agility as it lands: ERC-4337 smart accounts → EIP-7702 →
-  **native AA (EIP-8141)** (eyed for the **Hegotá** fork, H2 2026). Migrate critical EVM accounts to
-  smart accounts whose verifier is a PQC scheme.
+  **native AA (EIP-8141)** (Draft, Scheduled for Inclusion in the **Hegotá** upgrade as of December
+  2026; no activation date set). Migrate critical EVM accounts to smart accounts whose verifier is a
+  PQC scheme. The EIP-8141 draft now defines a hash-based post-quantum protocol verifier
+  (leanSPHINCS) and lets an account turn its ECDSA key off: when it is live, plan the move for every
+  long-lived account, and do not claim it before then.
+- **Rule on hash-based schemes outside NIST's parameter sets.** §4 defines Tier-Q by a NIST PQC
+  signature. leanSPHINCS is SPHINCS-family but not a FIPS 205 parameter set. The next revision of this
+  standard (CP2048-QR-2) must say whether such a scheme, live on a mainnet, earns Tier-Q.
 - Ship `bankon_inft_oracle_pqc` (Falcon/ML-DSA verification, or a **STARK proof-of-Falcon** to bound
   gas) behind the existing verifier interface — flipping the EVM iNFT to a real PQC transfer-proof.
 - Track the Ethereum Foundation Post-Quantum program; their structured fork milestones target core

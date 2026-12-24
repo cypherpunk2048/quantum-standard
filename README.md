@@ -1,6 +1,6 @@
 # CP2048-QR — the cypherpunk2048 Quantum-Resistance Standard
 
-**Version:** `CP2048-QR-1` (June 2026) · **Status:** Draft · **License:** Apache-2.0 / CC0
+**Version:** `CP2048-QR-1` (June 2026; rail map and status refreshed December 2026) · **Status:** Draft · **License:** Apache-2.0 / CC0
 **Canonical home:** github.com/cypherpunk2048
 
 > *Code is law. Keys are identity. Verification replaces trust.* — and trust, to survive the next
@@ -35,16 +35,28 @@ labels itself truthfully.
 | File | Contents |
 |---|---|
 | [`STANDARD.md`](STANDARD.md) | The normative spec: threat model, requirements (MUST/SHOULD/MAY), the sovereignty model, conformance tiers, naming. |
-| [`RAILS.md`](RAILS.md) | The honest per-rail conformance map: Algorand/PARSEC (Tier-Q flagship), EVM (Tier-A), Solana/Arweave/vault/Conclave. |
+| [`RAILS.md`](RAILS.md) | The honest per-rail conformance map: Algorand/PARSEC (Tier-Q flagship), EVM (Tier-A), the Bitcoin vault (Tier-C base signature, post-quantum custody around it), Solana/Arweave/vault/Conclave. Every row is dated. |
 | [`ROADMAP.md`](ROADMAP.md) | The migration path and the 300-year arc. |
 | [`REFERENCES.md`](REFERENCES.md) | Verifiable citations (NIST FIPS, Algorand PQ, Ethereum PQC roadmap). |
 
-## Honest status, today (June 2026)
+## Honest status, today (December 2026)
 
-- **Quantum-native (Tier-Q) is reachable now only on Algorand** — it executed the first post-quantum
-  *mainnet transaction* (Falcon/FN-DSA via LogicSig) in November 2025. PARSEC is the cypherpunk2048
-  flagship for Tier-Q: Falcon per-connection keypairs anchored to Algorand state proofs.
+- **Quantum-native (Tier-Q) is reachable now on Algorand, at the account layer.** State Proofs have been
+  Falcon-signed since 2022; the first post-quantum *mainnet transaction* (Falcon via LogicSig) was
+  November 2025; and **native Falcon-1024 accounts are live** since consensus v42 (2026), opt-in.
+  Algorand's consensus voting is still classical. PARSEC is the cypherpunk2048 flagship for Tier-Q:
+  Falcon per-connection keypairs on native post-quantum accounts, anchored to state proofs. **It has
+  not shipped that yet** and still signs ed25519.
 - **EVM is Tier-A** — secp256k1 today, but crypto-agile via account abstraction (the swap point is a
-  pluggable verifier). It is **PQ-ready, not PQ**, and is labeled exactly that.
-- **No part of any cypherpunk2048 project is quantum-resistant *today*.** This standard is the
+  pluggable verifier). It is **PQ-ready, not PQ**, and is labeled exactly that. EIP-8141, the native
+  account-abstraction proposal, now carries a hash-based post-quantum verifier in its draft and is
+  scheduled for the Hegotá upgrade; it is not live.
+- **Bitcoin is Tier-C at the signature**, by consensus, and no wallet can change that. The work that
+  can be done now is around the signature, and it has started: hybrid ML-KEM-768 custody and ML-DSA
+  approval ship in the BANKON BTC WaaS vault (a diagnostics build, pending audit).
+- **No cypherpunk2048 rail has reached Tier-Q.** Post-quantum primitives now protect custody, approval
+  and key backup in places; no signature path a project runs is post-quantum yet. This standard is the
   contract that gets us there — and the discipline that stops us from claiming we already arrived.
+
+A plain-language guide to this standard, with the evidence and a guide to the codebases:
+**[cypherpunk.pythai.net](https://cypherpunk.pythai.net/)**.
