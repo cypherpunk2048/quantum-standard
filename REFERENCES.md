@@ -9,8 +9,11 @@ moving (EIP status, fork timing), the standard says so rather than asserting pre
 - **FIPS 205 — SLH-DSA** (Stateless Hash-based Signature, ex-SPHINCS+). Finalized Aug 2024.
 - **FIPS 206 — FN-DSA** (FFT over NTRU-lattice DSA, ex-**Falcon**). Not yet published as a final standard as of
   December 2026 (the scheme Algorand uses); check the project page for its current state.
-- **NIST IR 8547 — Transition to Post-Quantum Cryptography Standards.** Reported final in 2026: quantum-vulnerable
-  public-key algorithms deprecated after 2030 and disallowed after 2035. https://csrc.nist.gov/pubs/ir/8547/final
+- **NIST IR 8547 — Transition to Post-Quantum Cryptography Standards.** Final, dated 27 October 2026 (the initial
+  public draft was November 2024). All quantum-vulnerable signature and key-establishment algorithms (RSA, ECDSA,
+  EdDSA, finite-field and elliptic-curve Diffie-Hellman and MQV) are deprecated after 2030 and disallowed under NIST
+  standards and guidelines after 2035. https://csrc.nist.gov/pubs/ir/8547/final ·
+  text: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf
 - NIST PQC project: https://csrc.nist.gov/projects/post-quantum-cryptography
 
 ## Algorand — post-quantum (the Tier-Q evidence)
@@ -45,13 +48,17 @@ moving (EIP status, fork timing), the standard says so rather than asserting pre
 - Practitioner summary (PQ-AA, EIP-7702, EIP-8141): https://dev.to/etherspot/post-quantum-aa-on-ethereum-erc-4337-security-eip-7702-wallets-chain-abstraction-on-tria-35kf
 
 ## Bitcoin — post-quantum proposals (why Bitcoin signing is Tier-C)
-- BIP-360, Pay-to-Merkle-Root (Draft; hides public keys until spend, adds no post-quantum signature): https://bip360.org/
+- BIP-360, Pay-to-Merkle-Root (Draft; removes the key-path spend so public keys stay hidden until spend, adds no
+  post-quantum signature): https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki · https://bip360.org/
+- BIP-361, Post Quantum Migration and Legacy Signature Sunset (Draft): https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki
 
 ## The attack — why the signature layer has an expiry date
 - Shor, polynomial-time factoring and discrete logarithms on a quantum computer: https://arxiv.org/abs/quant-ph/9508027
 - Gidney, RSA-2048 with under one million noisy qubits (2025): https://arxiv.org/abs/2505.15917
 - Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities (secp256k1 resource
-  estimates, 2026): https://eprint.iacr.org/2026/625
+  estimates, 2026: fewer than 1,200 logical qubits and 90 million Toffoli gates, or fewer than 1,450 and 70 million;
+  under 500,000 physical qubits on superconducting hardware): https://arxiv.org/abs/2603.28846 ·
+  https://eprint.iacr.org/2026/625
 - A runnable toy demonstration and the dated record: https://cypherpunk.pythai.net/#evidence
 
 ## cypherpunk2048
@@ -73,4 +80,5 @@ moving (EIP status, fork timing), the standard says so rather than asserting pre
 ## A note on certainty
 Cryptographic standards and Ethereum fork scopes change. Implementers MUST re-verify FIPS-206/Falcon
 status, EIP-8141 inclusion and draft contents, and fork timing against the primary sources above before
-relying on them. This list was last refreshed 24 December 2026.
+relying on them. This list was last refreshed 24 December 2026; the NIST IR 8547, BIP and
+secp256k1-estimate entries were checked against their primary pages on 31 December 2026.
